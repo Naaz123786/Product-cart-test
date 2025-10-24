@@ -1,6 +1,7 @@
 import React from "react";
+import { FaTrash } from "react-icons/fa";
 
-const CartPage = ({ cart, total, removeFromCart, removeAllFromCart }) => {
+const CartPage = ({ cart, total, removeFromCart, removeAllFromCart, increaseQuantity, decreaseQuantity }) => {
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <h2 className="text-3xl font-bold mb-6 text-center text-blue-700"> Your Cart</h2>
@@ -29,20 +30,45 @@ const CartPage = ({ cart, total, removeFromCart, removeAllFromCart }) => {
                     alt={item.name}
                     className="w-20 h-20 object-cover rounded-lg border"
                   />
-                  <div>
+                  <div className="flex-1">
                     <h3 className="text-lg font-semibold">{item.name}</h3>
-                    <p className="text-gray-500">${item.price.toFixed(2)}</p>
-                    <button
-                      onClick={() => removeFromCart(index)}
-                      className="text-red-500 text-sm hover:underline mt-1"
-                    >
-                      Remove
-                    </button>
+                    <p className="text-gray-500">${item.price.toFixed(2)} each</p>
+                    
+                    <div className="flex items-center gap-2 mt-2">
+                      {item.quantity === 1 ? (
+                        <button
+                          onClick={() => removeFromCart(item.id)}
+                          className="bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center hover:bg-red-600 text-xs"
+                          title="Remove from cart"
+                        >
+                          <FaTrash />
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => decreaseQuantity(item.id)}
+                          className="bg-gray-200 text-gray-700 w-6 h-6 rounded-full flex items-center justify-center hover:bg-gray-300 text-sm"
+                        >
+                          -
+                        </button>
+                      )}
+                      <span className="text-sm font-semibold px-2">{item.quantity}</span>
+                      <button
+                        onClick={() => increaseQuantity(item.id)}
+                        className="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center hover:bg-blue-700 text-sm"
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
                 </div>
-                <p className="font-semibold text-gray-800">
-                  ${item.price.toFixed(2)}
-                </p>
+                <div className="text-right">
+                  <p className="font-semibold text-gray-800">
+                    ${(item.price * item.quantity).toFixed(2)}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {item.quantity} × ${item.price.toFixed(2)}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -57,10 +83,12 @@ const CartPage = ({ cart, total, removeFromCart, removeAllFromCart }) => {
                 <div key={index} className="flex justify-between items-center py-2 border-b border-gray-100">
                   <div className="flex-1">
                     <p className="text-sm font-medium text-gray-800">{item.name}</p>
-                    <p className="text-xs text-gray-500">${item.price.toFixed(2)}</p>
+                    <p className="text-xs text-gray-500">
+                      {item.quantity} × ${item.price.toFixed(2)} = ${(item.price * item.quantity).toFixed(2)}
+                    </p>
                   </div>
                   <button
-                    onClick={() => removeFromCart(index)}
+                    onClick={() => removeFromCart(item.id)}
                     className="text-red-500 text-xs hover:underline"
                   >
                     Remove
